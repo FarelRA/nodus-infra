@@ -153,8 +153,8 @@ bootstrapped with `sudo bash deploy/setup.sh`.
 
 ### waha notes
 
-- WhatsApp HTTP API uses the NOWEB engine which is browserless with no Chromium. Sessions persist in
-  `data/waha/.sessions`; media in `data/waha/.media`.
+- WhatsApp HTTP API. Sessions persist in `data/waha/.sessions`; media in
+  `data/waha/.media`.
 - `devlikeapro/waha:arm` is the floating arm64 build; upstream's `:latest` is
   amd64-only, so it cannot replace `:arm` on this Oracle ARM host.
 - `deploy/setup-waha.sh` generates `data/waha/.env` (600): `WAHA_API_KEY`,
