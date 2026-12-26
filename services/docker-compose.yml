@@ -318,6 +318,7 @@ services:
     ports:
       - "127.0.0.1:3000:3000"
     environment:
+      WHATSAPP_DEFAULT_ENGINE: GOWS
       WAHA_BASE_URL: https://waha.farel.at.eu.org
       WAHA_MEDIA_STORAGE: LOCAL
       WHATSAPP_FILES_FOLDER: /app/.media
