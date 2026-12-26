@@ -173,6 +173,8 @@ services:
       - /etc/xray/config.json
     volumes:
       - ./data/xray/config.json:/etc/xray/config.json:ro
+      - ./data/xray/etc:/usr/local/etc/xray:ro
+      - ./data/xray/log:/var/log/xray
     labels:
       - traefik.enable=true
       - traefik.http.routers.xray-vless-ws.rule=(Host(`flare.farel.is-a.dev`) || Host(`flare.farel.at.eu.org`)) && PathPrefix(`/xray/vless-ws`)
