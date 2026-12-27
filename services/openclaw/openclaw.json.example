@@ -1,0 +1,63 @@
+{
+  "gateway": {
+    "mode": "local",
+    "bind": "lan",
+    "port": 18789,
+    "publicOrigin": "https://openclaw.farel.is-a.dev",
+    "trustedProxies": ["{{TRUSTED_PROXY_CIDRS}}"],
+    "auth": {
+      "mode": "token",
+      "token": "${OPENCLAW_GATEWAY_TOKEN}",
+      "allowTailscale": false,
+      "rateLimit": {
+        "maxAttempts": 10,
+        "windowMs": 60000,
+        "lockoutMs": 300000,
+        "exemptLoopback": true
+      }
+    },
+    "controlUi": {
+      "enabled": true,
+      "allowedOrigins": ["https://openclaw.farel.is-a.dev"],
+      "dangerouslyAllowHostHeaderOriginFallback": false
+    },
+    "tailscale": { "mode": "off" }
+  },
+  "agents": {
+    "defaults": {
+      "workspace": "~/.openclaw/workspace",
+      "sandbox": { "mode": "off" },
+      "model": { "primary": "cpa/gpt-6-luna" },
+      "models": {
+        "cpa/gpt-6-luna": { "alias": "CPA Luna" }
+      }
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "cpa": {
+        "baseUrl": "{{CPA_BASE_URL}}",
+        "apiKey": "${CPA_API_KEY}",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "gpt-6-luna",
+            "name": "GPT-6 Luna (CPA)"
+          }
+        ]
+      }
+    }
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "botToken": "${TELEGRAM_BOT_TOKEN}",
+      "dmPolicy": "pairing",
+      "groupPolicy": "allowlist",
+      "groups": {
+        "*": { "requireMention": true }
+      }
+    }
+  }
+}

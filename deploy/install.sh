@@ -32,6 +32,9 @@ sudo install -o podman -g podman -m 755 "$REPO_DIR/deploy/remove.sh" "$BIN_DIR/r
 # Setup scripts are copied too: /home/farel is 0700, so the podman user cannot
 # run them straight out of a repo checkout.
 sudo install -o podman -g podman -m 644 "$REPO_DIR/deploy/lib.sh" "$PODMAN_HOME/deploy/lib.sh"
+sudo install -o podman -g podman -m 755 "$REPO_DIR/deploy/setup-openclaw.sh" "$PODMAN_HOME/deploy/setup-openclaw.sh"
+sudo install -d -o podman -g podman -m 755 "$SERVICES_DIR/openclaw"
+sudo install -o podman -g podman -m 644 "$REPO_DIR/services/openclaw/openclaw.json.example" "$SERVICES_DIR/openclaw/openclaw.json.example"
 
 sudo install -o podman -g podman -m 644 "$REPO_DIR/services/docker-compose.yml" "$SERVICES_DIR/docker-compose.yml"
 sudo install -o podman -g podman -m 640 "$REPO_DIR/services/traefik-dynamic.yml" "$DATA_ROOT/traefik/dynamic.yml"

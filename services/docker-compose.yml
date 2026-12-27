@@ -340,6 +340,58 @@ services:
     networks:
       - router
 
+  # OpenClaw agent gateway (public via Traefik; Telegram channel, native token auth).
+  # State, config and workspace live under data/openclaw/* (only mutable state).
+  openclaw:
+    image: ghcr.io/openclaw/openclaw:latest
+    restart: always
+    stop_grace_period: 1m
+    init: true
+    command:
+      - node
+      - dist/index.js
+      - gateway
+      - --bind
+      - lan
+      - --port
+      - '18789'
+    environment:
+      HOME: /home/node
+      OPENCLAW_HOME: /home/node
+      OPENCLAW_STATE_DIR: /home/node/.openclaw
+      OPENCLAW_CONFIG_PATH: /home/node/.openclaw/openclaw.json
+      OPENCLAW_CONFIG_DIR: /home/node/.openclaw
+      OPENCLAW_WORKSPACE_DIR: /home/node/.openclaw/workspace
+      OPENCLAW_GATEWAY_PORT: '18789'
+      OPENCLAW_DISABLE_BONJOUR: '1'
+      TZ: Asia/Jakarta
+    env_file:
+      - ./data/openclaw/config/.env
+    volumes:
+      - ./data/openclaw/config:/home/node/.openclaw
+      - ./data/openclaw/workspace:/home/node/.openclaw/workspace
+      - ./data/openclaw/secrets:/home/node/.config/openclaw
+    cap_drop:
+      - NET_RAW
+      - NET_ADMIN
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ['CMD', 'node', 'dist/docker-healthcheck.js']
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.openclaw.rule=Host(`openclaw.farel.is-a.dev`)
+      - traefik.http.routers.openclaw.entrypoints=websecure
+      - traefik.http.routers.openclaw.tls.certresolver=letsencrypt
+      - traefik.http.routers.openclaw.service=openclaw
+      - traefik.http.services.openclaw.loadbalancer.server.port=18789
+    networks:
+      - router
+
 networks:
   router:
     driver: bridge

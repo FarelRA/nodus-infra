@@ -13,7 +13,7 @@ cd "$COMPOSE_DIR"
 
 if [ $# -eq 0 ]; then
 	echo "usage: deploy <service> [service...]" >&2
-	echo "services: traefik webservice couchdb sing-box xray farelfolio osis sijimban tor-proxy waha" >&2
+	echo "services: traefik webservice couchdb sing-box xray farelfolio osis sijimban tor-proxy waha openclaw" >&2
 	exit 1
 fi
 

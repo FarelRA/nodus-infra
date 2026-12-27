@@ -224,7 +224,8 @@ for dir in \
 	"$DATA_DIR/traefik" \
 	"$DATA_DIR/waha" "$DATA_DIR/waha/.sessions" "$DATA_DIR/waha/.media" \
 	"$DATA_DIR/webservice" \
-	"$DATA_DIR/xray"; do
+	"$DATA_DIR/xray" \
+	"$DATA_DIR/openclaw/config" "$DATA_DIR/openclaw/workspace" "$DATA_DIR/openclaw/secrets"; do
 	[ -d "$dir" ] || install -d -o "$PODMAN_USER" -g "$PODMAN_USER" -m 755 "$dir"
 done
 
@@ -236,6 +237,7 @@ bash "$REPO_DIR/deploy/setup-couchdb.sh"
 bash "$REPO_DIR/deploy/setup-waha.sh"
 bash "$REPO_DIR/deploy/setup-sing-box.sh"
 bash "$REPO_DIR/deploy/setup-xray.sh"
+bash "$REPO_DIR/deploy/setup-openclaw.sh"
 
 
 if grep -q '{{' "$DATA_DIR"/*/.env "$DATA_DIR"/*/*.env "$DATA_DIR"/*/*.yaml "$DATA_DIR"/*/config.json "$DATA_DIR"/couchdb/conf/docker.ini 2>/dev/null; then
