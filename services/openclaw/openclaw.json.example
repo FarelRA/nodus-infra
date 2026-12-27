@@ -73,6 +73,6 @@
     "entries": {
       "active-memory": { "enabled": true, "config": { "agents": ["main"] } }
     }
-  }
+  },
   "browser": { "extensionRelay": { "allowLegacyAuth": false } }
 }
