@@ -35,11 +35,11 @@ if [ -e "$ENV_FILE" ]; then
 	keep_existing "$ENV_FILE"
 else
 	GATEWAY_TOKEN="${OPENCLAW_GATEWAY_TOKEN:-$(new_hex 32)}"
-	tmp="$(mktemp)"; trap rm -f  EXIT
+	tmp="$(mktemp)"; trap "rm -f $tmp" EXIT
 	{
-		printf OPENCLAW_GATEWAY_TOKEN=%sn "$GATEWAY_TOKEN"
-		printf CPA_API_KEY=%sn "${CPA_API_KEY:-}"
-		printf TELEGRAM_BOT_TOKEN=%sn "${TELEGRAM_BOT_TOKEN:-}"
+		printf 'OPENCLAW_GATEWAY_TOKEN=%s\n' "$GATEWAY_TOKEN"
+		printf 'CPA_API_KEY=%s\n' "${CPA_API_KEY:-}"
+		printf 'TELEGRAM_BOT_TOKEN=%s\n' "${TELEGRAM_BOT_TOKEN:-}"
 	} >"$tmp"
 	install_file "$tmp" "$ENV_FILE" 600
 	rm -f "$tmp"; trap - EXIT
@@ -58,10 +58,10 @@ if [ -e "$CONFIG_FILE" ]; then
 	exit 0
 fi
 
-tmp="$(mktemp)"; trap rm -f  EXIT
+tmp="$(mktemp)"; trap "rm -f $tmp" EXIT
 sed -e "s|{{CPA_BASE_URL}}|$CPA_BASE_URL|g" \
 	-e "s|{{TRUSTED_PROXY_CIDRS}}|$TRUSTED_PROXY_CIDRS|g" "$TEMPLATE" >"$tmp"
-if grep -q {{ "$tmp"; then
+if grep -q '{{' "$tmp"; then
 	die "unrendered placeholder in $TEMPLATE"
 fi
 install_file "$tmp" "$CONFIG_FILE" 600
