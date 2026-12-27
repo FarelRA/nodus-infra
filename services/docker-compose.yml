@@ -367,6 +367,7 @@ services:
       TZ: Asia/Jakarta
     env_file:
       - ./data/openclaw/config/.env
+    user: "0:0"
     volumes:
       - ./data/openclaw/config:/home/node/.openclaw
       - ./data/openclaw/workspace:/home/node/.openclaw/workspace
