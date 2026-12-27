@@ -21,7 +21,6 @@
       "allowedOrigins": ["https://openclaw.farel.is-a.dev"],
       "dangerouslyAllowHostHeaderOriginFallback": false
     },
-    "browser": { "extensionRelay": { "allowLegacyAuth": false } },
     "tailscale": { "mode": "off" }
   },
   "agents": {
@@ -75,4 +74,5 @@
       "active-memory": { "enabled": true, "config": { "agents": ["main"] } }
     }
   }
+  "browser": { "extensionRelay": { "allowLegacyAuth": false } }
 }
