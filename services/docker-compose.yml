@@ -373,6 +373,7 @@ services:
       - ./data/openclaw/config:/home/node/.openclaw
       - ./data/openclaw/workspace:/home/node/.openclaw/workspace
       - ./data/openclaw/secrets:/home/node/.config/openclaw
+      - /usr/bin/gh:/usr/local/bin/gh:ro
     cap_drop:
       - NET_RAW
       - NET_ADMIN
