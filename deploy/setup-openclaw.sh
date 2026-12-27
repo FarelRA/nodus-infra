@@ -40,6 +40,7 @@ else
 		printf 'OPENCLAW_GATEWAY_PASSWORD=%s\n' "$GATEWAY_PASSWORD"
 		printf 'CPA_API_KEY=%s\n' "${CPA_API_KEY:-}"
 		printf 'TELEGRAM_BOT_TOKEN=%s\n' "${TELEGRAM_BOT_TOKEN:-}"
+		printf 'GEMINI_API_KEY=%s\n' "${GEMINI_API_KEY:-}"
 	} >"$tmp"
 	install_file "$tmp" "$ENV_FILE" 600
 	rm -f "$tmp"; trap - EXIT

@@ -21,6 +21,7 @@
       "allowedOrigins": ["https://openclaw.farel.is-a.dev"],
       "dangerouslyAllowHostHeaderOriginFallback": false
     },
+    "browser": { "extensionRelay": { "allowLegacyAuth": false } },
     "tailscale": { "mode": "off" }
   },
   "agents": {
@@ -55,9 +56,23 @@
       "botToken": "${TELEGRAM_BOT_TOKEN}",
       "dmPolicy": "pairing",
       "groupPolicy": "allowlist",
+      "groupAllowFrom": ["5720625539"],
       "groups": {
         "*": { "requireMention": true }
       }
+    }
+    },
+  "memory": {
+    "search": {
+      "enabled": true,
+      "provider": "gemini",
+      "model": "gemini-embedding-2",
+      "remote": { "apiKey": "${GEMINI_API_KEY}" }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "active-memory": { "enabled": true, "config": { "agents": ["main"] } }
     }
   }
 }

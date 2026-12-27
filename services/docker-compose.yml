@@ -365,6 +365,7 @@ services:
       OPENCLAW_GATEWAY_PORT: '18789'
       OPENCLAW_DISABLE_BONJOUR: '1'
       TZ: Asia/Jakarta
+      NODE_COMPILE_CACHE: /var/tmp/openclaw-compile-cache
     env_file:
       - ./data/openclaw/config/.env
     user: "0:0"
