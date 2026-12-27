@@ -6,8 +6,8 @@
     "publicOrigin": "https://openclaw.farel.is-a.dev",
     "trustedProxies": ["{{TRUSTED_PROXY_CIDRS}}"],
     "auth": {
-      "mode": "token",
-      "token": "${OPENCLAW_GATEWAY_TOKEN}",
+      "mode": "password",
+      "password": "${OPENCLAW_GATEWAY_PASSWORD}",
       "allowTailscale": false,
       "rateLimit": {
         "maxAttempts": 10,

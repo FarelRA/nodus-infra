@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Setup-openclaw.sh generates the OpenClaw gateway token, model provider key
+# Setup-openclaw.sh generates the OpenClaw gateway password, model provider key
 # placeholder and rendered openclaw.json under the podman data tree.
 #
 # Usage:
@@ -34,17 +34,17 @@ TRUSTED_PROXY_CIDRS="${TRUSTED_PROXY_CIDRS:-10.89.0.0/24}"
 if [ -e "$ENV_FILE" ]; then
 	keep_existing "$ENV_FILE"
 else
-	GATEWAY_TOKEN="${OPENCLAW_GATEWAY_TOKEN:-$(new_hex 32)}"
+	GATEWAY_PASSWORD="${OPENCLAW_GATEWAY_PASSWORD:-$(new_hex 32)}"
 	tmp="$(mktemp)"; trap "rm -f $tmp" EXIT
 	{
-		printf 'OPENCLAW_GATEWAY_TOKEN=%s\n' "$GATEWAY_TOKEN"
+		printf 'OPENCLAW_GATEWAY_PASSWORD=%s\n' "$GATEWAY_PASSWORD"
 		printf 'CPA_API_KEY=%s\n' "${CPA_API_KEY:-}"
 		printf 'TELEGRAM_BOT_TOKEN=%s\n' "${TELEGRAM_BOT_TOKEN:-}"
 	} >"$tmp"
 	install_file "$tmp" "$ENV_FILE" 600
 	rm -f "$tmp"; trap - EXIT
 	echo "wrote $ENV_FILE (600, contains credentials; never commit)"
-	echo "  Gateway token : $GATEWAY_TOKEN"
+	echo "  Gateway password : $GATEWAY_PASSWORD"
 	if [ -z "${CPA_API_KEY:-}" ]; then
 		echo "  CPA_API_KEY    : EMPTY - set it in $ENV_FILE before starting"
 	fi
